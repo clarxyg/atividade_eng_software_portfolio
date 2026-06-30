@@ -158,3 +158,69 @@ a { color: inherit; text-decoration: none; }
 .cartucho dt { font-size: .66rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-suave); margin-bottom: .25rem; }
 .cartucho dd { font-size: .82rem; color: var(--ink); }
 
+/* ---------- Pranchas (seções) ---------- */
+.prancha { max-width: var(--max); margin: 0 auto; padding: 5rem 1.5rem; }
+/* Banda sólida sangrando até as bordas, mas com o conteúdo na mesma guia das demais seções */
+.prancha-alt, .rodape { position: relative; }
+.prancha-alt::before, .rodape::before {
+  content: ""; position: absolute; z-index: -1;
+  top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%);
+  background: var(--banda);
+}
+.prancha-alt::before { border-block: 1px solid var(--linha-fraca); }
+.rodape::before { border-top: 1px solid var(--linha-fraca); }
+
+.prancha-cabecalho { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 2.8rem; }
+.prancha-ref {
+  text-transform: uppercase; letter-spacing: .12em; font-size: .76rem;
+  color: var(--acento); white-space: nowrap;
+}
+.prancha-cabecalho h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 600; }
+.prancha-linha { flex: 1; height: 1px; background: var(--linha-fraca); align-self: center; }
+
+/* ---------- Sobre ---------- */
+.sobre-grade { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; align-items: start; }
+.sobre-texto p { color: var(--ink-suave); margin-bottom: 1.1rem; }
+.skills { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.4rem; }
+.skills li {
+  font-family: "IBM Plex Mono", monospace; font-size: .8rem;
+  border: 1px solid var(--linha-fraca); padding: .35rem .8rem; color: var(--ink-suave);
+}
+.ficha { border: 1px solid var(--linha); }
+.ficha-linha { display: grid; grid-template-columns: 90px 1fr; gap: 1rem; padding: .85rem 1rem; border-bottom: 1px solid var(--linha-fraca); }
+.ficha-linha:last-child { border-bottom: 0; }
+.ficha dt { font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-suave); align-self: center; }
+.ficha dd { font-size: .9rem; display: flex; align-items: center; gap: .5rem; }
+.ponto { width: 8px; height: 8px; background: var(--acento); border-radius: 50%; display: inline-block; }
+
+/* ---------- Formação (régua dimensionada) ---------- */
+.timeline { list-style: none; position: relative; display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 2rem; margin-top: .5rem; }
+/* Eixo horizontal contínuo */
+.timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 2.35rem; height: 1.5px; background: var(--linha); }
+/* Seta no fim do eixo: sugere continuidade ("atual") */
+.timeline::after { content: ""; position: absolute; right: 0; top: calc(2.35rem - 3.5px); width: 8px; height: 8px; border-top: 1.5px solid var(--linha); border-right: 1.5px solid var(--linha); transform: rotate(45deg); }
+.marco { position: relative; padding-top: 3.6rem; }
+.marco-ano { position: absolute; top: 0; left: 0; font-family: "IBM Plex Mono", monospace; font-size: 1rem; font-weight: 600; color: var(--acento); letter-spacing: .02em; white-space: nowrap; }
+/* Nó cheio = etapa concluída; anel aberto (.marco--atual) = em andamento */
+.marco::before { content: ""; position: absolute; top: calc(2.35rem - 6.5px); left: 0; width: 13px; height: 13px; border-radius: 50%; background: var(--acento); border: 2px solid var(--acento); }
+.marco--atual::before { background: var(--bg); }
+.marco h3 { font-size: 1.2rem; margin-bottom: .4rem; }
+.marco p { color: var(--ink-suave); font-size: .95rem; }
+
+/* ---------- Portfólio (detalhes / callouts) ---------- */
+.detalhes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.detalhe {
+  border: 1px solid var(--linha-fraca); background: var(--panel);
+  padding: 1.5rem 1.4rem; display: flex; flex-direction: column;
+  transition: border-color .2s, transform .2s;
+}
+.detalhe:hover { border-color: var(--acento); transform: translateY(-4px); }
+.detalhe-ref { font-size: .72rem; letter-spacing: .08em; color: var(--acento); margin-bottom: .9rem; }
+.detalhe h3 { font-size: 1.2rem; margin-bottom: .5rem; }
+.detalhe p { color: var(--ink-suave); font-size: .92rem; flex: 1; }
+.tags { display: flex; gap: .45rem; flex-wrap: wrap; margin: 1.1rem 0; }
+.tags span { font-family: "IBM Plex Mono", monospace; font-size: .72rem; color: var(--ink-suave); border: 1px solid var(--linha-fraca); padding: .2rem .55rem; }
+.detalhe-link { color: var(--acento); font-weight: 600; font-size: .9rem; align-self: flex-start; }
+.detalhe-link:hover { text-decoration: underline; }
+.detalhe-nota { font-family: "IBM Plex Mono", monospace; font-size: .76rem; color: var(--ink-suave); letter-spacing: .04em; }
+

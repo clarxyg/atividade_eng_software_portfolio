@@ -25,3 +25,41 @@ temaBotao.addEventListener("click", () => {
   localStorage.setItem("tema", claro ? "claro" : "escuro");
 });
 
+// Menu responsivo (abre/fecha no mobile)
+const menuBotao = document.getElementById("menuBotao");
+const navLinks = document.getElementById("navLinks");
+
+menuBotao.addEventListener("click", () => {
+  const aberto = navLinks.classList.toggle("aberto");
+  menuBotao.classList.toggle("aberto", aberto);
+  menuBotao.setAttribute("aria-expanded", aberto);
+});
+
+navLinks.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("aberto");
+    menuBotao.classList.remove("aberto");
+    menuBotao.setAttribute("aria-expanded", "false");
+  });
+});
+
+// Destaca o link da prancha visível durante a rolagem
+const pranchas = document.querySelectorAll("main section[id]");
+const linksNav = document.querySelectorAll(".nav-links a");
+
+const observador = new IntersectionObserver(
+  (entradas) => {
+    entradas.forEach((entrada) => {
+      if (entrada.isIntersecting) {
+        const id = entrada.target.getAttribute("id");
+        linksNav.forEach((l) =>
+          l.classList.toggle("ativo", l.getAttribute("href") === "#" + id)
+        );
+      }
+    });
+  },
+  { rootMargin: "-40% 0px -55% 0px" }
+);
+
+pranchas.forEach((prancha) => observador.observe(prancha));
+

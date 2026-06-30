@@ -61,3 +61,100 @@ a { color: inherit; text-decoration: none; }
   font-family: "IBM Plex Mono", monospace;
 }
 
+/* ---------- Cabeçalho ---------- */
+.cabecalho {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linha-fraca);
+}
+.nav {
+  max-width: var(--max); margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .9rem 1.5rem; gap: 1rem;
+}
+.marca {
+  font-family: "IBM Plex Mono", monospace; font-weight: 600;
+  font-size: 1.05rem; letter-spacing: .08em;
+}
+.marca span { color: var(--acento); }
+
+.nav-links { display: flex; gap: 1.5rem; list-style: none; align-items: center; }
+.nav-links a {
+  color: var(--ink-suave); font-size: .92rem; font-weight: 500;
+  display: inline-flex; align-items: center; gap: .45rem; transition: color .2s;
+}
+.nav-links a:hover, .nav-links a.ativo { color: var(--ink); }
+.ref {
+  font-size: .7rem; color: var(--acento);
+  border: 1px solid var(--linha-fraca); border-radius: 2px;
+  width: 18px; height: 18px; display: inline-grid; place-items: center;
+}
+.nav-cta .ref { background: var(--acento); color: var(--bg); border-color: var(--acento); }
+
+.nav-acoes { display: flex; align-items: center; gap: .75rem; }
+.tema-botao {
+  background: transparent; color: var(--ink-suave);
+  border: 1px solid var(--linha-fraca); border-radius: 2px;
+  padding: .35rem .55rem; font-size: .72rem; letter-spacing: .08em; cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.tema-botao:hover { border-color: var(--acento); color: var(--ink); }
+
+.menu-botao { display: none; flex-direction: column; gap: 5px; background: none; border: 0; cursor: pointer; padding: 4px; }
+.menu-botao span { width: 24px; height: 2px; background: var(--ink); transition: .3s; }
+
+/* ---------- Hero / prancha principal ---------- */
+.hero {
+  max-width: var(--max); margin: 0 auto;
+  padding: 4.5rem 1.5rem 2.5rem;
+  display: grid;
+  grid-template-columns: 1.12fr .88fr;
+  grid-template-areas: "texto desenho" "cartucho cartucho";
+  align-items: center; gap: 2.5rem 3rem;
+}
+.hero-texto { grid-area: texto; }
+.hero-desenho { grid-area: desenho; }
+.cartucho { grid-area: cartucho; }
+
+.eyebrow {
+  text-transform: uppercase; letter-spacing: .18em; font-size: .76rem;
+  color: var(--acento); margin-bottom: 1.2rem;
+}
+.hero-titulo {
+  font-size: clamp(3.2rem, 9vw, 6rem); font-weight: 700;
+  letter-spacing: -0.03em; margin-bottom: 1.5rem;
+}
+
+.cota { position: relative; width: min(360px, 100%); border-top: 1.5px solid var(--linha); margin: 0 0 1.6rem; }
+.cota::before, .cota::after { content: ""; position: absolute; top: -7px; width: 1.5px; height: 14px; background: var(--linha); }
+.cota::before { left: 0; }
+.cota::after { right: 0; }
+.cota-rotulo {
+  position: absolute; top: -.72em; left: 50%; transform: translateX(-50%);
+  background: var(--bg); padding: 0 .7rem; white-space: nowrap;
+  font-size: .8rem; color: var(--ink-suave);
+}
+
+.hero-desc { color: var(--ink-suave); max-width: 46ch; margin-bottom: 1.9rem; }
+.hero-acoes { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+/* ---------- Desenho técnico (cubo wireframe) ---------- */
+.hero-desenho { display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+.cubo { width: 100%; max-width: 320px; height: auto; color: var(--linha-forte); }
+.cubo line, .cubo polyline { fill: none; stroke: currentColor; stroke-width: 1.4; }
+.cubo-ocultas line { stroke-dasharray: 4 4; opacity: .45; }
+.cubo-aresta-marcada line { stroke: var(--acento); stroke-width: 2; }
+.cubo-nos circle { fill: var(--bg); stroke: var(--linha-forte); stroke-width: 1.4; }
+.desenho-tag { font-size: .74rem; color: var(--ink-suave); letter-spacing: .04em; }
+
+/* ---------- Cartucho (title block) · assinatura ---------- */
+.cartucho {
+  display: grid; grid-template-columns: repeat(6, 1fr);
+  border: 1px solid var(--linha); margin-top: 1rem;
+}
+.cartucho-campo { padding: .65rem .85rem; border-right: 1px solid var(--linha-fraca); }
+.cartucho-campo:last-child { border-right: 0; }
+.cartucho dt { font-size: .66rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-suave); margin-bottom: .25rem; }
+.cartucho dd { font-size: .82rem; color: var(--ink); }
+

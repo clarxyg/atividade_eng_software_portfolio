@@ -163,3 +163,73 @@
         </li>
       </ol>
     </section>
+
+    <!-- Prancha C: Portfólio -->
+    <section id="portfolio" class="prancha prancha-alt">
+      <header class="prancha-cabecalho">
+        <span class="prancha-ref">Prancha C</span>
+        <h2>Portfólio</h2>
+        <span class="prancha-linha"></span>
+      </header>
+      <div class="detalhes">
+        <article class="detalhe">
+          <span class="detalhe-ref">Det. C1</span>
+          <h3>Bento Carteiro</h3>
+          <p>Plataforma de delivery de presentes: do catálogo à montagem do pedido e ao acompanhamento da entrega.</p>
+          <div class="tags"><span>Delivery</span><span>App</span><span>UX</span></div>
+          <a href="https://apps.apple.com/br/app/bento-carteiro/id6756927339" target="_blank" rel="noopener" class="detalhe-link">Ver na App Store →</a>
+        </article>
+        <article class="detalhe">
+          <span class="detalhe-ref">Det. C2</span>
+          <h3>Atlas</h3>
+          <p>Software para cartórios que faz OCR de matrículas imobiliárias, extraindo dados dos documentos automaticamente.</p>
+          <div class="tags"><span>OCR</span><span>Cartório</span><span>IA</span></div>
+          <a href="https://atlas.registrotecnologia.com.br/" target="_blank" rel="noopener" class="detalhe-link">Acessar Atlas →</a>
+        </article>
+        <article class="detalhe">
+          <span class="detalhe-ref">Det. C3</span>
+          <h3>Led que pisca</h3>
+          <p>Projeto de eletrônica embarcada: um LED que pisca em intervalos controlados, o "olá, mundo" do hardware.</p>
+          <div class="tags"><span>Arduino</span><span>Hardware</span><span>C++</span></div>
+          <span class="detalhe-nota">Projeto de estudo</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Prancha D: Contato -->
+    <section id="contato" class="prancha">
+      <header class="prancha-cabecalho">
+        <span class="prancha-ref">Prancha D</span>
+        <h2>Contato</h2>
+        <span class="prancha-linha"></span>
+      </header>
+      <p class="contato-intro">Tem um projeto, dúvida ou oportunidade? Me mande uma mensagem.</p>
+
+      <ul class="contato-faixa">
+        <li><span class="contato-rotulo">E-mail</span><a href="mailto:claragcb24@gmail.com">claragcb24@gmail.com</a></li>
+        <li><span class="contato-rotulo">LinkedIn</span><a href="https://www.linkedin.com/in/clarxyg/" target="_blank" rel="noopener">linkedin.com/in/clarxyg</a></li>
+        <li><span class="contato-rotulo">GitHub</span><a href="https://github.com/clarxyg" target="_blank" rel="noopener">github.com/clarxyg</a></li>
+      </ul>
+
+      <form class="formulario" id="formContato" novalidate>
+        <div class="campo">
+          <label for="nome"><span class="campo-num">01</span> Nome</label>
+          <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required />
+          <small class="erro" data-erro="nome"></small>
+        </div>
+        <div class="campo">
+          <label for="email"><span class="campo-num">02</span> E-mail</label>
+          <input type="email" id="email" name="email" placeholder="voce@email.com" required />
+          <small class="erro" data-erro="email"></small>
+        </div>
+        <div class="campo campo--full">
+          <label for="mensagem"><span class="campo-num">03</span> Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="4" placeholder="Escreva sua mensagem..." required></textarea>
+          <small class="erro" data-erro="mensagem"></small>
+        </div>
+        <div class="campo--full form-acoes">
+          <button type="submit" class="botao">Enviar mensagem</button>
+          <p class="form-feedback" id="formFeedback" role="status"></p>
+        </div>
+      </form>
+    </section>

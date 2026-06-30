@@ -1,0 +1,63 @@
+/* ===================================================================
+   Portfólio · Clara Garcia
+   Direção: "Blueprint de engenharia": desenho técnico sobre grade.
+   Tema padrão = blueprint (negativo). Tema claro = whiteprint (positivo).
+   =================================================================== */
+
+:root {
+  --bg: #0c2236;
+  --banda: #122c44;
+  --panel: rgba(157, 191, 220, 0.03);
+  --grid: rgba(143, 179, 208, 0.08);
+  --grid-major: rgba(143, 179, 208, 0.14);
+  --linha: #6f93b2;
+  --linha-forte: #9bc0de;
+  --linha-fraca: rgba(143, 179, 208, 0.22);
+  --ink: #eaf2f9;
+  --ink-suave: #9fbad2;
+  --acento: #ff5a3c;
+  --max: 1100px;
+}
+
+:root[data-tema="claro"] {
+  --bg: #eef2f6;
+  --banda: rgba(30, 72, 110, 0.07);
+  --panel: rgba(20, 60, 100, 0.04);
+  --grid: transparent;
+  --grid-major: transparent;
+  --linha: #5e7e9c;
+  --linha-forte: #21527d;
+  --linha-fraca: rgba(30, 72, 110, 0.2);
+  --ink: #112a40;
+  --ink-suave: #4d6781;
+  --acento: #e23d1f;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+body {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  color: var(--ink);
+  line-height: 1.65;
+  overflow-x: hidden;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .3s, color .3s;
+}
+
+h1, h2, h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.05; letter-spacing: -0.01em; }
+a { color: inherit; text-decoration: none; }
+
+.mono, .eyebrow, .prancha-ref, .cota-rotulo, .ref, .cartucho dt, .cartucho dd,
+.ficha dt, .escala-ano, .detalhe-ref, .contato-rotulo, .campo-num, .tema-botao, .desenho-tag {
+  font-family: "IBM Plex Mono", monospace;
+}
+

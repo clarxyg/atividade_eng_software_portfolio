@@ -32,3 +32,61 @@
   </header>
 
   <main>
+    <!-- Prancha principal -->
+    <section class="hero">
+      <div class="hero-texto">
+        <p class="eyebrow">Portfólio · Eng. de Software · UNINTER</p>
+        <h1 class="hero-titulo">Clara<br />Garcia</h1>
+
+        <!-- Linha de cota: motivo recorrente do desenho técnico -->
+        <div class="cota">
+          <span class="cota-rotulo">desenvolvedora full stack</span>
+        </div>
+
+        <p class="hero-desc">
+          Desenvolvedora full stack apaixonada por mobile e web,
+          especializada em React, React Native e Node.js com TypeScript.
+        </p>
+        <div class="hero-acoes">
+          <a href="#portfolio" class="botao">Ver projetos</a>
+          <a href="#contato" class="botao botao-fantasma">Entrar em contato</a>
+        </div>
+      </div>
+
+      <div class="hero-desenho" aria-hidden="true">
+        <svg class="cubo" viewBox="0 0 300 300" role="img">
+          <g class="cubo-ocultas">
+            <line x1="60" y1="260" x2="130" y2="190" />
+            <line x1="130" y1="190" x2="270" y2="190" />
+            <line x1="130" y1="190" x2="130" y2="50" />
+          </g>
+          <g class="cubo-visiveis">
+            <polyline points="60,260 200,260 200,120 60,120 60,260" />
+            <polyline points="60,120 130,50 270,50 200,120" />
+            <line x1="200" y1="260" x2="270" y2="190" />
+            <line x1="270" y1="190" x2="270" y2="50" />
+            <line x1="200" y1="120" x2="270" y2="190" />
+          </g>
+          <g class="cubo-aresta-marcada">
+            <line x1="60" y1="120" x2="200" y2="120" />
+          </g>
+          <g class="cubo-nos">
+            <circle cx="60" cy="260" r="4" /><circle cx="200" cy="260" r="4" />
+            <circle cx="200" cy="120" r="4" /><circle cx="60" cy="120" r="4" />
+            <circle cx="270" cy="190" r="4" /><circle cx="270" cy="50" r="4" />
+            <circle cx="130" cy="50" r="4" />
+          </g>
+        </svg>
+        <span class="desenho-tag">fig. 01 · interface</span>
+      </div>
+
+      <!-- Cartucho: elemento-assinatura, igual ao das pranchas de engenharia -->
+      <aside class="cartucho">
+        <div class="cartucho-campo"><dt>Projeto</dt><dd>Portfólio pessoal</dd></div>
+        <div class="cartucho-campo"><dt>Resp.</dt><dd>Clara Garcia</dd></div>
+        <div class="cartucho-campo"><dt>Curso</dt><dd>Eng. de Software</dd></div>
+        <div class="cartucho-campo"><dt>Esc.</dt><dd>1:1</dd></div>
+        <div class="cartucho-campo"><dt>Folha</dt><dd>01 / 04</dd></div>
+        <div class="cartucho-campo"><dt>Rev.</dt><dd id="cartuchoAno"></dd></div>
+      </aside>
+    </section>

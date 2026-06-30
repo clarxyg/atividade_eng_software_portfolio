@@ -207,6 +207,12 @@ a { color: inherit; text-decoration: none; }
 .marco h3 { font-size: 1.2rem; margin-bottom: .4rem; }
 .marco p { color: var(--ink-suave); font-size: .95rem; }
 
+.idiomas { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; margin-top: 3rem; padding-top: 1.6rem; border-top: 1px solid var(--linha-fraca); }
+.idiomas-rotulo { font-family: "IBM Plex Mono", monospace; font-size: .66rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-suave); }
+.idiomas ul { list-style: none; display: flex; gap: .6rem; flex-wrap: wrap; }
+.idiomas li { font-family: "IBM Plex Mono", monospace; font-size: .82rem; border: 1px solid var(--linha-fraca); padding: .35rem .8rem; display: flex; gap: .5rem; }
+.idiomas li span { color: var(--acento); }
+
 /* ---------- Portfólio (detalhes / callouts) ---------- */
 .detalhes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 .detalhe {

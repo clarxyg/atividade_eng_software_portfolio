@@ -63,3 +63,53 @@ const observador = new IntersectionObserver(
 
 pranchas.forEach((prancha) => observador.observe(prancha));
 
+// Validação do formulário de contato e simulação de envio
+const form = document.getElementById("formContato");
+const feedback = document.getElementById("formFeedback");
+
+function mostrarErro(campo, mensagem) {
+  document.getElementById(campo).classList.add("invalido");
+  document.querySelector(`[data-erro="${campo}"]`).textContent = mensagem;
+}
+
+function limparErro(campo) {
+  document.getElementById(campo).classList.remove("invalido");
+  document.querySelector(`[data-erro="${campo}"]`).textContent = "";
+}
+
+form.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  feedback.textContent = "";
+  let valido = true;
+
+  const nome = document.getElementById("nome").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const mensagem = document.getElementById("mensagem").value.trim();
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (nome.length < 2) {
+    mostrarErro("nome", "Informe seu nome.");
+    valido = false;
+  } else {
+    limparErro("nome");
+  }
+
+  if (!emailRegex.test(email)) {
+    mostrarErro("email", "Informe um e-mail válido.");
+    valido = false;
+  } else {
+    limparErro("email");
+  }
+
+  if (mensagem.length < 5) {
+    mostrarErro("mensagem", "Escreva uma mensagem maior.");
+    valido = false;
+  } else {
+    limparErro("mensagem");
+  }
+
+  if (valido) {
+    feedback.textContent = `✓ Mensagem enviada com sucesso. Obrigada, ${nome}!`;
+    form.reset();
+  }
+});
